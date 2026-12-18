@@ -28,7 +28,7 @@ import org.apache.solr.common.util.SimpleOrderedMap;
 import org.apache.solr.core.SolrCore;
 import org.apache.solr.handler.component.SearchHandler;
 import org.apache.solr.parser.QueryParser;
-import org.apache.solr.request.LocalSolrQueryRequest;
+import org.apache.solr.request.SolrQueryRequestBase;
 import org.apache.solr.request.SolrQueryRequest;
 import org.apache.solr.response.SolrQueryResponse;
 import org.slf4j.Logger;
@@ -252,7 +252,7 @@ public class SuggestionService {
         params.add(originalParams);
 
         //add other params
-        final SolrQueryRequest req = new LocalSolrQueryRequest(solrCore, params);
+        final SolrQueryRequest req = new SolrQueryRequestBase(solrCore, params);
         params.set(CommonParams.Q, "*:*");
         params.set(CommonParams.DF, df);
 

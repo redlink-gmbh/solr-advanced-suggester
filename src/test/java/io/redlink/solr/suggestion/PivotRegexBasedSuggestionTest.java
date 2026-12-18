@@ -4,8 +4,8 @@ import io.redlink.solr.suggestion.params.SuggestionRequestParams;
 import java.time.Instant;
 import org.apache.solr.common.params.CommonParams;
 import org.apache.solr.common.params.ModifiableSolrParams;
-import org.apache.solr.request.LocalSolrQueryRequest;
 import org.apache.solr.request.SolrQueryRequest;
+import org.apache.solr.request.SolrQueryRequestBase;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
@@ -77,7 +77,7 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
         params.add("suggestion.interval.range.last_year.start", "2015-09-07T00:00:0Z");
         params.add("suggestion.interval.range.last_year.end", "2016-09-14T00:00:0Z");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'lo'", req,
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_week']/int[@name='suggestion_count'][.='1']",
@@ -86,7 +86,7 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_year']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_string_name']/int[@name='sebastien loeb'][.='2']");
 
         params.set(CommonParams.Q, "seb");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'seb'", req,
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_week']/int[@name='suggestion_count'][.='2']",
@@ -97,7 +97,7 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_year']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_string_name']/int[@name='sebastien vettel'][.='1']");
 
         params.set(CommonParams.Q, "loeb");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'loeb'", req,
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_week']/int[@name='suggestion_count'][.='1']",
@@ -122,14 +122,14 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
         params.add("suggestion.interval.range.last_year.end", "NOW/DAY");
         params.add("NOW", Instant.parse("2016-09-14T00:00:00.000Z").toEpochMilli() + "");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'lo'", req,
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_year']/int[@name='suggestion_count'][.='1']",
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_year']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_string_name']/int[@name='sebastien loeb'][.='2']");
 
         params.set(CommonParams.Q, "seb");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'seb'", req,
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_year']/int[@name='suggestion_count'][.='3']",
@@ -137,7 +137,7 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_year']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_string_name']/int[@name='sebastien vettel'][.='1']");
 
         params.set(CommonParams.Q, "loeb");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'loeb'", req,
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_intervals']/lst[@name='last_year']/int[@name='suggestion_count'][.='1']",
@@ -157,14 +157,14 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
         params.add(CommonParams.Q, "lo");
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_string_name");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'lo'", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_string_name']/int[@name='sebastien loeb'][.='2']");
 
         params.set(CommonParams.Q, "sebasti");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'sebasti'", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='3']",
@@ -173,7 +173,7 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_string_name']/int[@name='sebastien vettel'][.='1']");
 
         params.set(CommonParams.Q, "Sebastien");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'Sebastien'", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='2']",
@@ -191,7 +191,7 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
         params.add(CommonParams.Q, "se+lo");
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_string_name");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'se lo'", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
@@ -210,7 +210,7 @@ public class PivotRegexBasedSuggestionTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_string_name");
         params.add(SuggestionRequestParams.SUGGESTION_TERM_LIMIT, "1");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'sebasti'", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='3']",

@@ -28,7 +28,7 @@ public abstract class AbstractTestBase extends SolrTestCaseJ4 {
         Files.createDirectories(coreConfig);
         PathUtils.copyRecursive(ResourceLoaderUtils.getResourceAsPath("solr-home/config").toAbsolutePath(), coreConfig);
 
-        initCore("solrconfig.xml", "schema.xml", solrhome.getAbsolutePath(), "core");
+        initCore("solrconfig.xml", "schema.xml", solrhome.toPath(), "core");
         core = h.getCore();
     }
 }
