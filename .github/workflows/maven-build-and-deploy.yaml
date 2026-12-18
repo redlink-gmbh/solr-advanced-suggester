@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 2
       - name: Set up Java/Maven
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -60,7 +60,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up Java/Maven
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -112,7 +112,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Set up Java/Maven
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: '17'
           distribution: 'temurin'
