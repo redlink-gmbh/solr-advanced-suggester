@@ -45,7 +45,7 @@ jobs:
           - 10.1.0
         include:
           - solr: 10.1.0
-            sonar: enabled
+            latest: true
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -66,7 +66,7 @@ jobs:
           -Dsolr.version=${{matrix.solr}}
           -Psonarcloud
           -Dsonar.projectKey=redlink-gmbh_solr-advanced-suggester
-          -Dsonar.skip=${{ github.actor == 'dependabot[bot]' || matrix.sonar != 'enabled' }}
+          -Dsonar.skip=${{ !matrix.latest }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload Test-Results
