@@ -45,7 +45,7 @@ jobs:
           cache: maven
           mvn-mirrors: |
             googleapis:https://maven-central.storage-download.googleapis.com/maven2/:central
-      - uses: SonarSource/sonarqube-auth-action@v1
+      - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1
       - name: Compile & Test
         run: ./mvnw -V -B --no-transfer-progress
           clean verify
