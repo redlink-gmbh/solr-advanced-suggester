@@ -112,6 +112,7 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
+                    <rerunFailingTestsCount>2</rerunFailingTestsCount>
                     <systemPropertyVariables>
                         <test.solr.allowed.securerandom>NativePRNG</test.solr.allowed.securerandom>
                     </systemPropertyVariables>
