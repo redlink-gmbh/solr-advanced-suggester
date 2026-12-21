@@ -81,7 +81,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Download plugin jar
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: plugin-jar
           path: plugin-jar
