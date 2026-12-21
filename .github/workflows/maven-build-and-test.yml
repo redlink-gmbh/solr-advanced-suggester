@@ -23,7 +23,7 @@ jobs:
           - 10.1.0
         include:
           - solr: 10.1.0
-            sonar: enabled
+            latest: true
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -44,9 +44,20 @@ jobs:
           -Dsolr.version=${{matrix.solr}}
           -Psonarcloud
           -Dsonar.projectKey=redlink-gmbh_solr-advanced-suggester
-          -Dsonar.skip=${{ github.actor == 'dependabot[bot]' || matrix.sonar != 'enabled' }}
+          -Dsonar.skip=${{ github.actor == 'dependabot[bot]' || !matrix.latest }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload plugin jar
+        # built once; the runtime checks reuse it
+        if: ${{ matrix.latest && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: plugin-jar
+          path: |
+            target/solr-advanced-suggester-*.jar
+            !target/*-sources.jar
+            !target/*-javadoc.jar
+          if-no-files-found: error
       - name: Upload Test-Results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -54,9 +65,38 @@ jobs:
           name: Test Results (Solr ${{matrix.solr}})
           path: '**/TEST-*.xml'
 
+  runtime-check:
+    name: Runtime Check (Solr ${{ matrix.solr }})
+    needs: [ build ]   # only after the unit-tests passed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        solr:
+          - 10.0.0
+          - 10.1.0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Download plugin jar
+        uses: actions/download-artifact@v7
+        with:
+          name: plugin-jar
+          path: plugin-jar
+      - name: Run plugin in Solr ${{ matrix.solr }}
+        run: scripts/solr-runtime-check.sh ${{ matrix.solr }} plugin-jar/solr-advanced-suggester-*.jar
+      - name: Upload Test-Results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: Test Results (Runtime Solr ${{matrix.solr}})
+          path: target/runtime-check/TEST-*.xml
+
   test-results:
     name: Test Results
-    needs: [ build ]
+    needs: [ build, runtime-check ]
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'pull_request' && !cancelled() }}
     permissions:
