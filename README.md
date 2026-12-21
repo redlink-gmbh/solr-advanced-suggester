@@ -5,11 +5,17 @@ _An improved Suggestion-Handler for Solr_
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=redlink-gmbh_solr-advanced-suggester&metric=alert_status)](https://sonarcloud.io/dashboard?id=redlink-gmbh_solr-advanced-suggester)
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.redlink.solr/solr-advanced-suggester.png)](https://central.sonatype.com/artifact/io.redlink.solr/solr-advanced-suggester)
-[![Sonatype Nexus (Snapshots)](https://img.shields.io/nexus/s/https/oss.sonatype.org/io.redlink.solr/solr-advanced-suggester.png)](https://oss.sonatype.org/#nexus-search;gav~io.redlink.solr~solr-advanced-suggester~~~)
 [![Javadocs](https://www.javadoc.io/badge/io.redlink.solr/solr-advanced-suggester.svg)](https://www.javadoc.io/doc/io.redlink.solr/solr-advanced-suggester)
 [![Apache 2.0 License](https://img.shields.io/github/license/redlink-gmbh/solr-advanced-suggester.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 
-This is an update of the [Vind Suggestion Handler](https://github.com/RBMHTechnology/vind) compatible with Solr 9+.
+This is an update of the [Vind Suggestion Handler](https://github.com/RBMHTechnology/vind) compatible with Solr 10+.
+
+> [!NOTE]
+> **Compatibility Matrix:**
+> | `solr-advanced-suggester` | Solr |
+> | :-- | :-- |
+> | `0.3.x` | `10.0.x` to `10.1.x` |
+> | `0.2.x` | `9.0.x` to `9.11.x`|
 
 ## Usage
 
