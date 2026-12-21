@@ -19,7 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         solr:
-          - 10.0.0
+          # - 10.0.0 # is unusable: its published solr-core POM is invalid (missing jackson versions)
+          - 10.1.0
         include:
           - solr: 10.1.0
             sonar: enabled
