@@ -4,8 +4,8 @@ import io.redlink.solr.suggestion.params.SuggestionRequestParams;
 import org.apache.solr.common.SolrException;
 import org.apache.solr.common.params.CommonParams;
 import org.apache.solr.common.params.ModifiableSolrParams;
-import org.apache.solr.request.LocalSolrQueryRequest;
 import org.apache.solr.request.SolrQueryRequest;
+import org.apache.solr.request.SolrQueryRequestBase;
 import org.junit.BeforeClass;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -59,14 +59,14 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_analyzed_name");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "dynamic_multi_stored_suggest_analyzed_name");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'loeb'", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_analyzed_name']/int[@name='Sebastien Loeb'][.='2']");
 
         params.set(CommonParams.Q, "sebasti");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'sebasti'", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='2']",
@@ -74,7 +74,7 @@ public class IssueExampleTest extends AbstractTestBase {
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_analyzed_name']/int[@name='Sebastian Vettel'][.='1']");
 
         params.set(CommonParams.Q, "Sebastien");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - simple facet suggestion for 'Sebastien'", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
@@ -96,7 +96,7 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_analyzed_name");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "suggestions");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test synonym mapping for single facet", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='2']",
@@ -117,20 +117,20 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_analyzed_subtitle");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "suggestions");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test number search", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_analyzed_subtitle']/int[@name='Subtitle 123'][.='1']");
 
         params.set(CommonParams.Q, "456");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test number search without result", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='0']");
 
         params.set(CommonParams.Q, "Subtitel 123");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test number search", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
@@ -144,7 +144,7 @@ public class IssueExampleTest extends AbstractTestBase {
     public void testParameterParsing() {
 
         ModifiableSolrParams params = new ModifiableSolrParams();
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         params.add(SuggestionRequestParams.SUGGESTION, "true");
         params.add(CommonParams.QT, "/suggester");
@@ -158,7 +158,7 @@ public class IssueExampleTest extends AbstractTestBase {
         //"//response/lst[@name='spellcheck']/lst[@name='collations']/str[@name='collation'][.='sebastian*']");//TODO api changed
 
         ModifiableSolrParams params2 = new ModifiableSolrParams();
-        SolrQueryRequest req2 = new LocalSolrQueryRequest(core, params2);
+        SolrQueryRequest req2 = new SolrQueryRequestBase(core, params2);
 
         params2.add(SuggestionRequestParams.SUGGESTION, "true");
         params2.add(CommonParams.QT, "/suggester");
@@ -184,7 +184,7 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_analyzed_index");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "suggestions");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test number search without result",
                 req,
@@ -204,7 +204,7 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(CommonParams.FQ, "notvalidfield:ASSET");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "suggestions");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQEx("no error for 'notvalidfield'",
                 "undefined field notvalidfield", req, SolrException.ErrorCode.BAD_REQUEST);
@@ -223,7 +223,7 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_analyzed_id");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "suggestions");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test number search without result", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
@@ -243,7 +243,7 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_analyzed_id");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "suggestions");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test number search without result", req,
                 "not(//response/lst[@name='spellcheck'])");
@@ -261,14 +261,14 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_single_stored_suggest_path_hierarchy1");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "suggestions");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test path hierarchy", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_facets']/lst[@name='dynamic_single_stored_suggest_path_hierarchy1']/int[@name='this/is a/test'][.='1']");
 
         params.set(CommonParams.Q, "this");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test path hierarchy", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='4']",
@@ -277,7 +277,7 @@ public class IssueExampleTest extends AbstractTestBase {
         params.set(CommonParams.Q, "vette");
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_analyzed_name");
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_single_stored_suggest_path_hierarchy2");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test path hierarchy", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='4']",
@@ -287,14 +287,14 @@ public class IssueExampleTest extends AbstractTestBase {
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_facets']/lst[@name='dynamic_multi_stored_suggest_analyzed_name']/int[@name='Sebastian Vettel'][.='1']");
 
         params.set(CommonParams.Q, "this vet");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test path hierarchy", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",
                 "//response/lst[@name='suggestions']/lst[@name='suggestion_facets']/lst[@name='dynamic_single_stored_suggest_path_hierarchy1']/int[@name='this/is a/vettel'][.='1']");
 
         params.set(SuggestionRequestParams.SUGGESTION_STRATEGY, "exact");
-        req = new LocalSolrQueryRequest(core, params);
+        req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test path hierarchy", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='0']");
@@ -312,7 +312,7 @@ public class IssueExampleTest extends AbstractTestBase {
         params.add(SuggestionRequestParams.SUGGESTION_FIELD, "dynamic_multi_stored_suggest_analyzed_source");
         params.add(SuggestionRequestParams.SUGGESTION_DF, "suggestions");
 
-        SolrQueryRequest req = new LocalSolrQueryRequest(core, params);
+        SolrQueryRequest req = new SolrQueryRequestBase(core, params);
 
         assertQ("suggester - test path hierarchy", req,
                 "//response/lst[@name='suggestions']/int[@name='suggestion_count'][.='1']",

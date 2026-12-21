@@ -5,13 +5,13 @@
 
     <fieldType name="binary" class="solr.BinaryField"/>
     <fieldType name="boolean" class="solr.BoolField" omitNorms="true" sortMissingLast="true"/>
-    <fieldType name="date" class="solr.TrieDateField" omitNorms="true" positionIncrementGap="0" precisionStep="0"/>
-    <fieldType name="double" class="solr.TrieDoubleField" omitNorms="true" positionIncrementGap="0" precisionStep="8"/>
-    <fieldType name="float" class="solr.TrieFloatField" omitNorms="true" positionIncrementGap="0" precisionStep="8"/>
-    <fieldType name="int" class="solr.TrieIntField" omitNorms="true" positionIncrementGap="0" precisionStep="8"/>
+    <fieldType name="date" class="solr.DatePointField" omitNorms="true"/>
+    <fieldType name="double" class="solr.DoublePointField" omitNorms="true"/>
+    <fieldType name="float" class="solr.FloatPointField" omitNorms="true"/>
+    <fieldType name="int" class="solr.IntPointField" omitNorms="true"/>
     <fieldType name="location" class="solr.SpatialRecursivePrefixTreeFieldType" maxDistErr="0.000009" distErrPct="0.025"
                distanceUnits="kilometers"/>
-    <fieldType name="long" class="solr.TrieLongField" omitNorms="true" positionIncrementGap="0" precisionStep="8"/>
+    <fieldType name="long" class="solr.LongPointField" omitNorms="true"/>
     <fieldType name="path" class="solr.TextField" positionIncrementGap="100">
         <analyzer>
             <tokenizer class="solr.PathHierarchyTokenizerFactory"/>

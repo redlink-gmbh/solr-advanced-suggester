@@ -5,7 +5,7 @@
  It is *not* a good example to work from.
 -->
 <config>
-    <luceneMatchVersion>8.4.0</luceneMatchVersion>
+    <luceneMatchVersion>10.0</luceneMatchVersion>
 
     <dataDir>${solr.data.dir:}</dataDir>
 
@@ -94,7 +94,7 @@
     </requestHandler>
 
 
-    <requestHandler name="/select" class="solr.StandardRequestHandler" default="true">
+    <requestHandler name="/select" class="solr.SearchHandler" default="true">
         <lst name="defaults">
             <str name="echoParams">explicit</str>
             <int name="rows">10</int>

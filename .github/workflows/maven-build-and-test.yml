@@ -19,18 +19,10 @@ jobs:
       fail-fast: false
       matrix:
         solr:
-          - 9.0.0
-          - 9.2.1
-          - 9.3.0
-          - 9.4.1
-          - 9.5.0
-          - 9.6.1
-          - 9.7.0
-          - 9.8.1
-          - 9.9.0
-          - 9.10.1
+          # - 10.0.0 # is unusable: its published solr-core POM is invalid (missing jackson versions)
+          - 10.1.0
         include:
-          - solr: 9.10.1
+          - solr: 10.1.0
             sonar: enabled
     steps:
       - name: Checkout
@@ -40,7 +32,7 @@ jobs:
       - name: Set up Java/Maven
         uses: actions/setup-java@v6.3.0
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
           cache: maven
           mvn-mirrors: |
@@ -66,7 +58,7 @@ jobs:
     name: Test Results
     needs: [ build ]
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() }}
+    if: ${{ github.event_name == 'pull_request' && !cancelled() }}
     permissions:
       checks: write
       pull-requests: write
