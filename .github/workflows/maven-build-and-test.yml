@@ -44,12 +44,12 @@ jobs:
           -Dsolr.version=${{matrix.solr}}
           -Psonarcloud
           -Dsonar.projectKey=redlink-gmbh_solr-advanced-suggester
-          -Dsonar.skip=${{ github.actor == 'dependabot[bot]' || !matrix.latest }}
+          -Dsonar.skip=${{ !matrix.latest }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload plugin jar
         # built once; the runtime checks reuse it
-        if: ${{ matrix.latest && !cancelled() }}
+        if: ${{ matrix.latest && success() }}
         uses: actions/upload-artifact@v7
         with:
           name: plugin-jar
